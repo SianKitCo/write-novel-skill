@@ -11,8 +11,8 @@ With the [`skills`](https://github.com/vercel-labs/skills) CLI (Claude Code and 
 agents):
 
 ```
-bunx skills add <owner>/write-novel-skill -a claude-code      # this project
-bunx skills add <owner>/write-novel-skill -g                  # or globally, into ~/.claude/skills/
+bunx skills add SianKitCo/write-novel-skill -a claude-code      # this project
+bunx skills add SianKitCo/write-novel-skill -g                  # or globally, into ~/.claude/skills/
 ```
 
 Or install manually: copy `skills/write-novel/` into `~/.claude/skills/` (or a project's

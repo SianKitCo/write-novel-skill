@@ -176,9 +176,15 @@ Full guidance and how to substitute: `references/legal-safety.md`.
 
 ## Guardrails (respect these strictly)
 
-- **Never trigger paid generation.** There are no tools here for storyboard, image render,
-  or TTS — that is deliberate. Those cost money and are triggered by a human through the
+- **Never trigger paid generation.** There are no tools here for storyboard or image
+  render — that is deliberate. Those cost money and are triggered by a human through the
   studio's review-and-confirm gate. Do not ask for or attempt them.
+- **Media you MAY do — all free.** You can upload your own images (`upload_asset_image`
+  for any entity incl. locations/items; `upload_cover` for the cover) and your own
+  narration audio (`upload_narration_audio`), and trigger **free** gTTS narration
+  (`narrate_chapter`, `render_narration_segment` — they default to `gtts` and refuse a
+  paid provider). Use these when the user asks for cover art / character art / a listen —
+  none of it spends. **Paid TTS** (ElevenLabs/Gemini) still stays a human studio step.
 - **Approval is the human's decision.** Chapters are drafts until a human reviews them.
   Only call `approve_chapter` when the user has explicitly reviewed and approved — never
   automatically after writing. When you finish a chapter, tell the user it's saved as a
@@ -220,7 +226,15 @@ task calls for it:
   `set_art_style`, `set_title`, `set_memory`, `define_entity`, `edit_entity`, `set_term`,
   `write_chapter`, `approve_chapter`, `delete_entity`, `delete_chapter`. World map (reader-
   facing geography at `/novel/<slug>/map`): `get_world_map`, `generate_world_map`,
-  `set_world_map`. (No paid storyboard/render/TTS tools — deliberate; those are human-gated.)
+  `set_world_map`.
+  Free media: `upload_asset_image` (entity/portrait/entity_sheet/location_version/
+  character_version/shot — locations & items are `entity`), `upload_cover`,
+  `delete_asset_image`, `get_asset_prompt`, `set_asset_prompt`; audio `get_narration`,
+  `generate_narration_script`, `update_narration_segment`, `narrate_chapter`,
+  `render_narration_segment`, `upload_narration_audio`, `list_voices`, `get/set_novel_audio`.
+  (No paid storyboard/image-render tools, and the narration tools are free-only — paid TTS
+  stays human-gated in the studio.)
 - This skill enforces a strict content + cost policy: written chapters land as **drafts**
-  for a human to review and approve, and it **never** triggers paid art/voice generation
-  (there are deliberately no tools for it — that stays a human step in the studio).
+  for a human to review and approve, and it **never** triggers **paid** art/voice generation
+  (no storyboard/image-render tools, and narration is free-gTTS-only — paid TTS stays a
+  human step in the studio).
